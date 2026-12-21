@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>التشفير في HTTPS</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .box { border: 1px solid #ccc; padding: 15px; margin: 10px 0; border-radius: 8px; text-align: center; }
+        .asymmetric { background: #ffe6e6; border-color: #ff4d4d; }
+        .symmetric { background: #e6ffe6; border-color: #4dff4d; }
+        .arrow { font-size: 24px; color: #333; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>كيف يحمي HTTPS بياناتنا؟ (شرح مبسط)</h2>
+        <p>يستخدم HTTPS مزيجاً من التشفير غير المتماثل (لتبادل المفاتيح) والتشفير المتماثل (لنقل البيانات).</p>
+
+        <div class="box asymmetric">
+            <h3>1. مرحلة التشفير غير المتماثل (المفتاح العام/الخاص)</h3>
+            <p>الهدف: الاتفاق على مفتاح سري (Session Key) بشكل آمن.</p>
+            <p>الخادم يرسل مفتاحه العام للمتصفح -> المتصفح يشفر مفتاح الجلسة به -> الخادم يفك التشفير بمفتاحه الخاص.</p>
+        </div>
+
+        <div class="arrow">⬇️</div>
+
+        <div class="box symmetric">
+            <h3>2. مرحلة التشفير المتماثل (مفتاح واحد مشترك)</h3>
+            <p>الهدف: نقل البيانات بسرعة وأمان.</p>
+            <p>الطرفان الآن يملكان "مفتاح الجلسة" نفسه، ويستخدمانه لتشفير كل الصفحات والبيانات المتبادلة.</p>
+        </div>
+    </div>
+</body>
+</html>
