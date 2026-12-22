@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التشفير في HTTPS - شرح توضيحي</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: linear-gradient(135deg, #f0f4f8, #d9e2ec); color: #102a43; margin: 0; padding: 20px; text-align: center; }
+        .card { max-width: 900px; margin: auto; background: #ffffff; border-radius: 16px; padding: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        h1 { color: #0b3d91; font-size: 24px; margin-bottom: 5px; }
+        h2 { color: #334e68; font-size: 18px; margin-top: 20px; }
+        p { line-height: 1.7; color: #486581; }
+        .diagram-box { background: #f8fafc; border: 2px dashed #9fb3c8; border-radius: 12px; padding: 20px; margin: 20px 0; }
+        .svg-container { width: 100%; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        th, td { border: 1px solid #bcccdc; padding: 10px; text-align: center; }
+        th { background: #0b3d91; color: white; }
+        .sym { background: #e6f7ff; }
+        .asym { background: #fff1f0; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>🔐 آلية التشفير والمصادقة في HTTPS</h1>
+    <p>الفرق بين التشفير المتماثل وغير المتماثل ولماذا نستخدمهما معاً لحماية بياناتنا</p>
+    <div class="diagram-box">
+        <h2>📊 رسم توضيحي مبسط لآلية العمل (التشفير الهجين)</h2>
+        <div class="svg-container">
+            <svg viewBox="0 0 800 420" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="30" width="180" height="100" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                <text x="110" y="65" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e3a8a">💻 المتصفح</text>
+                <text x="110" y="95" text-anchor="middle" font-size="12" fill="#3b82f6">(العميل / الطالب)</text>
+                <rect x="600" y="30" width="180" height="100" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="690" y="65" text-anchor="middle" font-size="16" font-weight="bold" fill="#92400e">🖥️ الخادم (السيرفر)</text>
+                <text x="690" y="95" text-anchor="middle" font-size="12" fill="#b45309">(الموقع الآمن)</text>
+                <rect x="180" y="150" width="440" height="110" rx="15" fill="#fff1f0" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,5"/>
+                <text x="400" y="175" text-anchor="middle" font-size="14" font-weight="bold" fill="#b91c1c">المرحلة 1: التشفير غير المتماثل (المفتاح العام والخاص)</text>
+                <line x1="210" y1="60" x2="600" y2="60" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowRed)"/>
+                <text x="400" y="52" text-anchor="middle" font-size="11" fill="#b91c1c">1. طلب المفتاح العام 🔑</text>
+                <line x1="600" y1="110" x2="210" y2="110" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowRed)"/>
+                <text x="400" y="130" text-anchor="middle" font-size="11" fill="#b91c1c">2. إرسال مفتاح الجلسة (مشفر بالمفتاح العام)</text>
+                <text x="400" y="215" text-anchor="middle" font-size="12" fill="#7f1d1d">🔓 يفك التشفير بالمفتاح الخاص (Private Key) المخزن بأمان على الخادم فقط</text>
+                <text x="400" y="240" text-anchor="middle" font-size="12" fill="#7f1d1d">⚡ بطيء نسبياً لكنه آمن جداً لتبادل المفاتيح</text>
+                <rect x="180" y="280" width="440" height="110" rx="15" fill="#e6fffa" stroke="#10b981" stroke-width="2"/>
+                <text x="400" y="305" text-anchor="middle" font-size="14" font-weight="bold" fill="#065f46">المرحلة 2: التشفير المتماثل (مفتاح الجلسة المشترك)</text>
+                <line x1="220" y1="350" x2="580" y2="350" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)"/>
+                <line x1="580" y1="370" x2="220" y2="370" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)"/>
+                <text x="400" y="335" text-anchor="middle" font-size="12" fill="#047857">نقل البيانات الفعلية (صفحات، فيديو، رسائل) مشفرة بمفتاح الجلسة</text>
+                <text x="400" y="380" text-anchor="middle" font-size="11" fill="#065f46">🚀 سريع جداً ومناسب للبيانات الضخمة</text>
+                <defs>
+                    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#ef4444"/></marker>
+                    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#10b981"/></marker>
+                </defs>
+            </svg>
+        </div>
+    </div>
+    <h2>📋 الفرق بين التشفير المتماثل وغير المتماثل</h2>
+    <table>
+        <tr><th>وجه المقارنة</th><th class="sym">التشفير المتماثل (Symmetric)</th><th class="asym">التشفير غير المتماثل (Asymmetric)</th></tr>
+        <tr><td><strong>المفتاح</strong></td><td>مفتاح واحد مشترك</td><td>زوج مفاتيح: عام (Public) وخاص (Private)</td></tr>
+        <tr><td><strong>السرعة</strong></td><td>سريع جداً</td><td>بطيء نسبياً</td></tr>
+        <tr><td><strong>الأمان</strong></td><td>يعتمد على سرية المفتاح</td><td>آمن جداً لأن المفتاح الخاص لا يغادر الخادم</td></tr>
+        <tr><td><strong>أمثلة</strong></td><td>AES, DES</td><td>RSA, ECC</td></tr>
+    </table>
+    <h2>💡 لماذا نستخدم الاثنين معاً في HTTPS؟</h2>
+    <p>نستخدم <strong>غير المتماثل</strong> للاتفاق على مفتاح سري بأمان، ثم نستخدم <strong>المتماثل</strong> للسرعة في نقل البيانات. هذا المزيج يسمى <strong>التشفير الهجين</strong>.</p>
+</div>
+</body>
+</html>
